@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="sh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechStore - Dyqani Juaj Teknologjik</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color:#f0f2f5; color:#333; line-height:1.6;}
+a {text-decoration:none; color:inherit;}
+button {cursor:pointer;}
+img {max-width:100%; display:block; height: auto;}
+
+/* KORIGJIM: Shtova scroll-margin-top që seksionet të mos fshihen poshtë header-it */
+section { scroll-margin-top: 90px; padding: 60px 20px; }
+
+header {
+  position:fixed; top:0; width:100%; z-index:999;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:10px 20px;
+}
+.header-logo {font-size:1.8em; font-weight:bold; color:#ff6b6b;}
+nav {display:flex; gap:15px; align-items:center;}
+nav a {padding:8px 12px; border-radius:4px; transition: 0.3s; font-weight: 500;}
+nav a:hover, nav a.active {background:#ff6b6b; color:#fff;}
+
+#search-input {padding:8px 12px; border-radius:4px; border:1px solid #ddd; width:220px;}
+
+.hero { margin-top:70px; background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; text-align:center; padding:80px 20px; }
+.btn { background-color:#fff; color:#764ba2; padding:12px 30px; border:none; border-radius:25px; font-weight:bold; transition: 0.3s; }
+.btn:hover { transform:scale(1.05); }
+
+/* KORIGJIM: Hapësirë shtesë për kategoritë */
+#produkte { padding-top: 40px; }
+#categories { display:flex; justify-content:center; gap:15px; margin-bottom: 40px; flex-wrap:wrap; position: relative; z-index: 10; }
+.categoria { padding:10px 20px; background:#fff; border-radius:30px; cursor:pointer; border: 1px solid #ddd; transition: 0.3s; }
+.categoria.active { background:#ff6b6b; color: #fff; border-color: #ff6b6b; }
+
+.produkt-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:25px; max-width:1200px; margin:0 auto; }
+.karta { background:#fff; border-radius:12px; padding:15px; display:flex; flex-direction:column; box-shadow:0 4px 6px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; }
+.karta:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+.karta img { aspect-ratio: 4/3; object-fit: contain; background:#f9f9f9; border-radius: 8px; margin-bottom: 10px; }
+
+.btn-shporte { background-color:#ff6b6b; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; margin-top:auto; }
+
+/* MODAL STYLES */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; }
+.modal-content { background: #fff; padding: 30px; border-radius: 15px; max-width: 600px; width: 90%; position: relative; text-align: center; }
+.close-modal { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; }
+
+/* RRETH NESH STYLES */
+.about-container { max-width: 1000px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+
+@media(max-width:768px){ .about-grid { grid-template-columns: 1fr; } header { flex-direction: column; gap: 10px; } .hero { margin-top: 120px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">TechStore</div>
+  <nav id="nav-menu">
+    <a href="#kreu" class="active">Kreu</a>
+    <a href="#produkte">Produktet</a>
+    <a href="#rreth">Rreth Nesh</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#shporte" id="shporte-link">Shporta (<span id="shporte-num">0</span>)</a>
+  </nav>
+  <input type="text" id="search-input" placeholder="Kërko pajisje..."/>
+</header>
+
+<section id="kreu" class="hero">
+  <h1>Teknologjia më e mirë në Shqipëri</h1>
+  <p>Cilësi, Garanci dhe Çmimet më konkurruese.</p><br>
+  <button class="btn" onclick="document.querySelector('nav a[href=\'#produkte\']').click()">Shiko Produktet</button>
+</section>
+
+<section id="produkte">
+  <div id="categories">
+    <div class="categoria active" data-kategoria="All">Të gjitha</div>
+    <div class="categoria" data-kategoria="Laptop">Laptopë</div>
+    <div class="categoria" data-kategoria="Pjese">Pjesë Kompjuteri</div>
+    <div class="categoria" data-kategoria="Aksesoare">Aksesorë</div>
+  </div>
+  <div class="produkt-grid" id="produktet-container"></div>
+</section>
+
+<section id="rreth" style="display:none;">
+    <div class="about-container">
+        <h2 style="color:#764ba2; border-bottom: 2px solid #ff6b6b; display: inline-block;">Kush Jemi Ne?</h2>
+        <p style="margin-top:20px; font-size: 1.1em;">TechStore u themelua në vitin 2015 me një vizion të qartë: Të sjellë teknologjinë më moderne në shtëpitë dhe zyrat e çdo shqiptari. Ne nuk jemi thjesht një dyqan, por partneri juaj i besuar për çdo zgjidhje digjitale.</p>
+        
+        <div class="about-grid">
+            <div>
+                <h3>Misioni Ynë</h3>
+                <p>Të ofrojmë produkte origjinale me garanci maksimale, duke siguruar që çdo blerje të jetë një investim i sigurt për klientët tanë.</p>
+            </div>
+            <div>
+                <h3>Pse TechStore?</h3>
+                <ul>
+                    <li>✅ Mbështetje Teknike 24/7</li>
+                    <li>✅ Transport i Shpejtë në të gjithë Shqipërinë</li>
+                    <li>✅ Produktet më të fundit nga MSI, Apple, dhe Nvidia</li>
+                </ul>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" style="margin-top:30px; border-radius:10px;" alt="Zyra">
+    </div>
+</section>
+
+<section id="kontakt" style="display:none;">
+    <h2 style="text-align:center;">Na Kontaktoni</h2>
+    <div style="max-width:500px; margin:20px auto; background:#fff; padding:30px; border-radius:12px;">
+        <form id="kontakt-forma" style="display:flex; flex-direction:column; gap:15px;">
+            <input type="text" placeholder="Emri juaj" required style="padding:10px; border:1px solid #ddd; border-radius:5px;">
+            <input type="email" placeholder="Email juaj" required style="padding:10px; border:1px solid #ddd; border-radius:5px;">
+            <textarea placeholder="Mesazhi juaj" rows="5" required style="padding:10px; border:1px solid #ddd; border-radius:5px;"></textarea>
+            <button type="submit" class="btn-shporte">Dërgo Mesazh</button>
+        </form>
+    </div>
+</section>
+
+<section id="shporte" style="display:none;">
+  <h2 style="text-align:center;">Shporta Juaj</h2>
+  <div id="shporte-lista" style="max-width:800px; margin: 20px auto;"></div>
+  <div id="total" style="text-align:center; font-size:1.5em; font-weight:bold;">Totali: 0.00 €</div>
+</section>
+
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" src="" style="width:200px; margin: 0 auto;">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc" style="margin: 15px 0; color: #555;"></p>
+        <h3 id="modalPrice" style="color: #ff6b6b;"></h3>
+        <button id="modalAddBtn" class="btn-shporte">Shto në Shportë</button>
+    </div>
+</div>
+
+<script>
+const produktet = [
+  // LAPTOPE
+  { emri: "Laptop Gaming MSI Stealth", pershkrim: "Intel i9, RTX 4080, 32GB RAM. Ekran 240Hz për eksperiencën maksimale në lojë.", cmimi: 2499, kategorite: ["Laptop"], ikona: "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?auto=format&fit=crop&w=800&q=80" },
+  { emri: "MacBook Pro M3 Max", pershkrim: "Fuqia e re e Apple për profesionistët e video editimit dhe programimit.", cmimi: 3200, kategorite: ["Laptop"], ikona: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" },
+  { emri: "ASUS ROG Zephyrus", pershkrim: "Laptop i hollë por jashtëzakonisht i fuqishëm me ftohje aktive inteligjente.", cmimi: 1850, kategorite: ["Laptop"], ikona: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" },
+  { emri: "HP Victus 16", pershkrim: "Ekuilibri i duhur midis punës dhe lojës me procesorin Ryzen 7.", cmimi: 950, kategorite: ["Laptop"], ikona: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Razer Blade 14", pershkrim: "Kompakt por me performancë të pakrahasueshme për lojëra.", cmimi: 2100, kategorite: ["Laptop"], ikona: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80" },
+  // KORIGJIM FOTO: Lenovo Legion
+  { emri: "Lenovo Legion 5 Pro", pershkrim: "Ekran QHD 165Hz dhe performancë termike e shkëlqyer.", cmimi: 1450, kategorite: ["Laptop"], ikona: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80" },
+
+  // PJESE KOMPJUTERI
+  { emri: "Nvidia RTX 4090", pershkrim: "Mbretëresha e kartave grafike. Performancë 4K pa kompromis.", cmimi: 1999, kategorite: ["Pjese"], ikona: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Intel i7-14700K", pershkrim: "20 bërthama fuqi për multitasking dhe gaming ekstrem.", cmimi: 450, kategorite: ["Pjese"], ikona: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Motherboard ASUS Z790", pershkrim: "Suport për DDR5 dhe PCIe 5.0. Stabilitet maksimal.", cmimi: 320, kategorite: ["Pjese"], ikona: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" },
+  { emri: "AMD Ryzen 9 7950X", pershkrim: "Procesori më i mirë për renderim profesional.", cmimi: 590, kategorite: ["Pjese"], ikona: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" },
+  // KORIGJIM FOTO: RAM Corsair
+  { emri: "Corsair Vengeance 32GB DDR5", pershkrim: "Memorie e shpejtë 6000MHz për sisteme moderne.", cmimi: 180, kategorite: ["Pjese"], ikona: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80" },
+  // KORIGJIM FOTO: Samsung SSD
+  { emri: "Samsung 990 Pro 2TB", pershkrim: "SSD Gen4 më i shpejtë në treg për kohë ngarkimi rekord.", cmimi: 220, kategorite: ["Pjese"], ikona: "https://images.unsplash.com/photo-1597872200370-496de211a2f4?auto=format&fit=crop&w=800&q=80" },
+
+  // AKSESOARE
+  { emri: "Monitor Samsung Odyssey G9", pershkrim: "49 inç ultrawide, 240Hz, kurbaturë 1000R.", cmimi: 1100, kategorite: ["Aksesoare"], ikona: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Mouse Razer Basilisk V3", pershkrim: "11 butona të programueshëm dhe ndriçim RGB Chroma.", cmimi: 75, kategorite: ["Aksesoare"], ikona: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=800&q=80" },
+  // KORIGJIM FOTO: Logitech Webcam
+  { emri: "Webcam Logitech C922", pershkrim: "Streaming në 1080p me korrigjim automatik të dritës.", cmimi: 95, kategorite: ["Aksesoare"], ikona: "https://images.unsplash.com/photo-1626084300762-5f7a3c6569bc?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Sony WH-1000XM5", pershkrim: "Kufje me anullim zhurme (ANC) më të mirin në botë.", cmimi: 350, kategorite: ["Aksesoare"], ikona: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Tastierë SteelSeries Apex Pro", pershkrim: "Switch-e magnetikë të rregullueshëm për shpejtësi.", cmimi: 210, kategorite: ["Aksesoare"], ikona: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=800&q=80" },
+  { emri: "Elgato Stream Deck MK.2", pershkrim: "Kontrolli i plotë i transmetimeve tuaja live.", cmimi: 145, kategorite: ["Aksesoare"], ikona: "https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&w=800&q=80" }
+];
+
+let shporta = JSON.parse(localStorage.getItem('shporta')) || [];
+let kategoriaAktuale = 'All';
+
+function shfaqProduktet() {
+  const container = document.getElementById('produktet-container');
+  container.innerHTML = '';
+  const query = document.getElementById('search-input').value.toLowerCase();
+
+  const filtered = produktet.filter(p => {
+    return (kategoriaAktuale === 'All' || p.kategorite.includes(kategoriaAktuale)) && p.emri.toLowerCase().includes(query);
+  });
+
+  filtered.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'karta';
+    card.onclick = () => shfaqDetajet(p);
+    card.innerHTML = `
+      <img src="${p.ikona}" alt="${p.emri}">
+      <h3 style="margin-top:10px;">${p.emri}</h3>
+      <p style="font-weight:bold; color:#ff6b6b; margin-top:5px;">${p.cmimi} €</p>
+      <button class="btn-shporte" onclick="event.stopPropagation(); shtoNeShporte('${p.emri}')">Shto në Shportë</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function shfaqDetajet(p) {
+    const modal = document.getElementById('productModal');
+    document.getElementById('modalImg').src = p.ikona;
+    document.getElementById('modalTitle').innerText = p.emri;
+    document.getElementById('modalDesc').innerText = p.pershkrim;
+    document.getElementById('modalPrice').innerText = p.cmimi + " €";
+    document.getElementById('modalAddBtn').onclick = () => shtoNeShporte(p.emri);
+    modal.style.display = "flex";
+}
+
+document.querySelector('.close-modal').onclick = () => {
+    document.getElementById('productModal').style.display = "none";
+};
+
+window.onclick = (event) => {
+    const modal = document.getElementById('productModal');
+    if (event.target == modal) modal.style.display = "none";
+}
+
+function shtoNeShporte(emri) {
+  const prod = produktet.find(p => p.emri === emri);
+  const index = shporta.findIndex(item => item.emri === emri);
+  if(index > -1) shporta[index].sasia++;
+  else shporta.push({...prod, sasia: 1});
+  localStorage.setItem('shporta', JSON.stringify(shporta));
+  rifreskoShporteUI();
+  alert(emri + " u shtua në shportë!");
+}
+
+function rifreskoShporteUI() {
+  document.getElementById('shporte-num').innerText = shporta.reduce((acc, curr) => acc + curr.sasia, 0);
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.getAttribute('href').substring(1);
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+        document.getElementById(target).style.display = 'block';
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        if(target === 'shporte') shfaqShporteDetaje();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+});
+
+function shfaqShporteDetaje() {
+    const lista = document.getElementById('shporte-lista');
+    lista.innerHTML = '';
+    let total = 0;
+    shporta.forEach((item, idx) => {
+        total += item.cmimi * item.sasia;
+        const div = document.createElement('div');
+        div.style = "display:flex; align-items:center; gap:20px; background:#fff; padding:15px; margin-bottom:10px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);";
+        div.innerHTML = `
+            <img src="${item.ikona}" style="width:50px;">
+            <div style="flex:1"><h4>${item.emri}</h4><p>${item.cmimi} € x ${item.sasia}</p></div>
+            <button onclick="fshiNgaShporte(${idx})" style="background:#ff6b6b; color:#fff; border:none; padding:5px 10px; border-radius:5px;">Fshi</button>
+        `;
+        lista.appendChild(div);
+    });
+    document.getElementById('total').innerText = `Totali: ${total.toFixed(2)} €`;
+}
+
+function fshiNgaShporte(idx) {
+    shporta.splice(idx, 1);
+    localStorage.setItem('shporta', JSON.stringify(shporta));
+    rifreskoShporteUI();
+    shfaqShporteDetaje();
+}
+
+document.getElementById('search-input').addEventListener('input', shfaqProduktet);
+document.querySelectorAll('.categoria').forEach(c => {
+    c.addEventListener('click', () => {
+        document.querySelectorAll('.categoria').forEach(cat => cat.classList.remove('active'));
+        c.classList.add('active');
+        kategoriaAktuale = c.dataset.kategoria;
+        shfaqProduktet();
+    });
+});
+
+window.onload = () => { shfaqProduktet(); rifreskoShporteUI(); };
+</script>
+</body>
+</html>
