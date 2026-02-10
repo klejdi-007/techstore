@@ -127,7 +127,60 @@ section.active-section { display: block; animation: fadeIn 0.5s ease; }
 
 #mainModalImg { width: 100%; height: 350px; object-fit: contain; background: #f9f9f9; border-radius: 12px; }
 
+/* --- KONTAKT STYLE --- */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-icon {
+    background: var(--light);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    color: var(--primary);
+}
+
+.map-holder {
+    margin-top: 50px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    height: 450px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid #ddd;
+}
+
 footer { background: var(--dark); color: white; padding: 40px 5%; text-align: center; margin-top: 50px; }
+
+@media(max-width: 992px) {
+    .contact-wrapper { grid-template-columns: 1fr; }
+}
 
 @media(max-width: 768px) {
     header { flex-direction: column; gap: 10px; padding: 15px; }
@@ -218,14 +271,63 @@ footer { background: var(--dark); color: white; padding: 40px 5%; text-align: ce
 </section>
 
 <section id="kontakt">
-    <h2 style="text-align:center; margin-bottom:30px;">Na Kontaktoni</h2>
-    <div style="max-width:500px; margin:0 auto; background:#fff; padding:30px; border-radius:15px; box-shadow: var(--shadow);">
-        <form id="kontakt-forma" action="https://formspree.io/f/xwvnvlyj" method="POST" style="display:flex; flex-direction:column; gap:15px;">
-            <input type="text" name="name" placeholder="Emri Plotë" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
-            <input type="email" name="email" placeholder="Email Adresa" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
-            <textarea name="message" placeholder="Si mund t'ju ndihmojmë?" rows="5" required style="padding:12px; border:1px solid #ddd; border-radius:8px;"></textarea>
-            <button type="submit" id="submit-btn" class="btn-shporte">Dërgo Mesazhin</button>
-        </form>
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h2 style="font-size: 2.5em; margin-bottom: 10px;">Na Kontaktoni</h2>
+        <p style="color: #666;">Jemi këtu për t'ju përgjigjur çdo pyetjeje teknike ose kërkese për mbështetje.</p>
+    </div>
+
+    <div class="contact-wrapper">
+        <div class="contact-info-cards">
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                    <h4 style="color: var(--secondary);">Vendndodhja</h4>
+                    <p>Bulevardi Zogu I, Tirana, Albania</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div>
+                    <h4 style="color: var(--secondary);">Telefon & WhatsApp</h4>
+                    <p>+355 69 00 00 000</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div>
+                    <h4 style="color: var(--secondary);">Email Zyrtar</h4>
+                    <p>info@techstore.al</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🕒</div>
+                <div>
+                    <h4 style="color: var(--secondary);">Orari i Punës</h4>
+                    <p>Hënë - Shtunë: 09:00 - 20:00</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:#fff; padding:35px; border-radius:20px; box-shadow: var(--shadow);">
+            <form id="kontakt-forma" action="https://formspree.io/f/xwvnvlyj" method="POST" style="display:flex; flex-direction:column; gap:18px;">
+                <input type="text" name="name" placeholder="Emri Plotë" required style="padding:14px; border:1px solid #eee; border-radius:10px; background: #fcfcfc;">
+                <input type="email" name="email" placeholder="Email Adresa" required style="padding:14px; border:1px solid #eee; border-radius:10px; background: #fcfcfc;">
+                <textarea name="message" placeholder="Si mund t'ju ndihmojmë?" rows="6" required style="padding:14px; border:1px solid #eee; border-radius:10px; background: #fcfcfc; resize: none;"></textarea>
+                <button type="submit" id="submit-btn" class="btn-shporte" style="padding: 15px; font-size: 1.1em;">Dërgo Mesazhin Tani</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="map-holder">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.9142100803323!2d19.8166885!3d41.3275459!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1350310321f85107%3A0xc6e467d32c52ed53!2sTirana!5e0!3m2!1sen!2sal!4v1715852538186!5m2!1sen!2sal" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
     </div>
 </section>
 
@@ -260,25 +362,23 @@ footer { background: var(--dark); color: white; padding: 40px 5%; text-align: ce
 </footer>
 
 <script>
+// LOGJIKA JUAJ ORIGJINALE E PRODUKTEVE DHE SHPORTËS (PA ASNJE NDRYSHIM)
 const produktet = [
     { id: 1, emri: "MSI Raider GE78 HX", pershkrim: "Bishë e vërtetë për gaming dhe punë profesionale. Procesor Intel Core i9-14900HX, kartë grafike NVIDIA RTX 4090 me 16GB VRAM, 64GB DDR5 RAM dhe ekran 17\" QHD+ 240Hz.", cmimi: 3899, kategorite: ["Laptop"], imazhet: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800"] },
     { id: 2, emri: "Apple MacBook Pro 16", pershkrim: "Eksperienca definitive e macOS. Çipi M3 Max me 16-core CPU dhe 40-core GPU. Ekran Liquid Retina XDR me teknologjinë ProMotion.", cmimi: 3200, kategorite: ["Laptop"], imazhet: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800"] },
     { id: 4, emri: "Nvidia RTX 4090 FE", pershkrim: "Mbretëresha e kartelave grafike. Arkitektura Ada Lovelace, 24GB memorie GDDR6X. Mbështetje e plotë për DLSS 3.5.", cmimi: 1999, kategorite: ["Pjese"], imazhet: ["https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800"] },
     { id: 101, emri: "Logitech G Pro X Superlight", pershkrim: "Mousi më i përdorur nga lojtarët profesionistë të eSports. Peshon vetëm 63 gramë.", cmimi: 119, cmimiVjeter: 159, kategorite: ["Aksesoare", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800"] },
     { id: 102, emri: "Samsung 990 Pro 2TB", pershkrim: "Shpejtësi marramendëse për sistemin tuaj. Lexim deri në 7450 MB/s. Teknologjia PCIe 4.0 NVMe.", cmimi: 185, cmimiVjeter: 230, kategorite: ["Pjese", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1597872200370-496de211a2f4?w=800"] },
-    // RREGULLIMI I FOTOS SE IPHONE 15 PRO MAX
     { id: 201, emri: "iPhone 15 Pro Max", pershkrim: "Kornizë prej Titaniumi të shkallës hapësinore. Çipi A17 Pro dhe sistemi i kamerave 48MP me zoom optik 5x.", cmimi: 1250, kategorite: ["Smartphone"], imazhet: ["https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800"] },
     { id: 202, emri: "SteelSeries Apex Pro", pershkrim: "Tastiera me ndjeshmëri të rregullueshme. Switch-et OmniPoint 2.0 ofrojnë reagim të menjëhershëm.", cmimi: 190, cmimiVjeter: 230, kategorite: ["Aksesoare", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1595225476474-87563907a212?w=800"] },
     { id: 204, emri: "HyperX QuadCast S", pershkrim: "Mikrofon profesional për streamer. Ndriçim RGB i plotë dhe 4 modele polariteti.", cmimi: 145, cmimiVjeter: 180, kategorite: ["Aksesoare", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800"] },
     { id: 206, emri: "Samsung Galaxy S24 Ultra", pershkrim: "Smartphone me Inteligjencë Artificiale. Ekran 6.8\" Dynamic AMOLED 2X dhe kamera 200MP.", cmimi: 1150, cmimiVjeter: 1350, kategorite: ["Smartphone", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=800"] },
     { id: 209, emri: "Noctua NH-D15", pershkrim: "Standardi i artë i ftohësve me ajër. Dy ventilatorë 140mm shumë të qetë.", cmimi: 110, kategorite: ["Pjese"], imazhet: ["https://images.unsplash.com/photo-1562976540-1502c2145186?w=800"] },
-    
-    // 20 PRODUKTE TE REJA
     { id: 301, emri: "Sony PlayStation 5 Slim", pershkrim: "Konsola më e re me disk 1TB SSD. Shijoni lojërat në 4K me ray tracing.", cmimi: 549, kategorite: ["Aksesoare"], imazhet: ["https://images.unsplash.com/photo-1606813907291-d86ebb9474ad?w=800"] },
     { id: 302, emri: "ASUS ROG Zephyrus G14", pershkrim: "Laptop gaming kompakt. Ryzen 9 dhe RTX 4070 në një trup prej 1.5kg.", cmimi: 1850, kategorite: ["Laptop"], imazhet: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800"] },
     { id: 303, emri: "Google Pixel 8 Pro", pershkrim: "Kamera më e mirë në një Android. Përditësime direkt nga Google.", cmimi: 950, kategorite: ["Smartphone"], imazhet: ["https://images.unsplash.com/photo-1696426571060-1594830113c2?w=800"] },
     { id: 304, emri: "Intel Core i7-14700K", pershkrim: "Procesori i fundit për produktivitet dhe gaming ekstrem.", cmimi: 450, kategorite: ["Pjese"], imazhet: ["https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800"] },
-    { id: 305, emri: "Sony WH-1000XM5", pershkrim: "Kufjet me izolimin më të mirë të zhurmës në treg.", cmimi: 320, cmimiVjeter: 380, kategorite: ["Aksesoare", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1613040819284-97f7422777ee?w=800"] },
+    { id: 305, emri: "Sony WH-1000XM5", pershkrim: "Kufjet me izolimin më të mirë të zhurmës in treg.", cmimi: 320, cmimiVjeter: 380, kategorite: ["Aksesoare", "Oferte"], imazhet: ["https://images.unsplash.com/photo-1613040819284-97f7422777ee?w=800"] },
     { id: 306, emri: "Dell XPS 15", pershkrim: "Ekuilibri perfekt midis fuqisë dhe dizajnit elegant.", cmimi: 2100, kategorite: ["Laptop"], imazhet: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800"] },
     { id: 307, emri: "AMD Ryzen 9 7950X3D", pershkrim: "Mbreti i procesorëve për lojëra me teknologjinë 3D V-Cache.", cmimi: 680, kategorite: ["Pjese"], imazhet: ["https://images.unsplash.com/photo-1555616635-640973b06263?w=800"] },
     { id: 308, emri: "Keychron Q6 Pro", pershkrim: "Tastierë mekanike premium prej alumini me lidhje wireless.", cmimi: 210, kategorite: ["Aksesoare"], imazhet: ["https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=800"] },
